@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Order Summary | TiffinBox</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Page-specific minimal CSS so aapko style.css chhedna na pade -->
+  <style>
+    .order-summary-container{
+      max-width:700px;margin:50px auto;background:rgba(255,255,255,.9);
+      padding:30px;border-radius:20px;box-shadow:0 0 15px rgba(0,0,0,.1);
+      text-align:center;backdrop-filter:blur(8px)
+    }
+    .summary-tagline{color:#666;margin-bottom:25px}
+    .order-summary-card{ text-align:left;background:#fff;padding:25px;border-radius:15px;box-shadow:0 0 15px rgba(0,0,0,.08)}
+    .order-summary-card h2{ text-align:center;color:#2ecc71;margin-bottom:8px}
+    .order-summary-card ul{ list-style:none;margin-top:10px;padding-left:0}
+    .order-summary-card li{ padding:5px 0;border-bottom:1px solid #eee}
+    .order-summary-buttons{ margin-top:25px;display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+    .order-summary-buttons button{
+      background:#ff8800;color:#fff;border:none;padding:10px 20px;border-radius:10px;
+      cursor:pointer;font-size:15px;transition:.25s
+    }
+    .order-summary-buttons button:hover{ background:#e67300; transform:scale(1.05)}
+  </style>
+</head>
+<body>
+  <div class="order-summary-container">
+    <h1>🍱 Your Tiffin Summary</h1>
+    <p class="summary-tagline">Here’s what you’ve selected for today!</p>
+
+    <div id="orderSummary" class="order-summary-card">
+      <!-- Order details will be injected here -->
+    </div>
+
+    <div class="order-summary-buttons">
+      <button id="confirmOrder">✅ Confirm & Save</button>
+      <button id="downloadPDF">📄 Download PDF</button>
+      <button id="backHome">🏠 Back to Home</button>
+    </div>
+  </div>
+
+  <script src="orders.js"></script>
+</body>
+</html>

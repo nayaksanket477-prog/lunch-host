@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | TiffinBox</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="profile-container">
+    <h1>👤 My Profile</h1>
+
+    <div class="profile-card">
+      <label>Enter your name to see your past orders:</label>
+      <input type="text" id="userNameInput" placeholder="e.g. Sanket" />
+      <button id="viewOrdersBtn">View Orders</button>
+    </div>
+
+    <div id="ordersSection" style="display: none;">
+      <h2>📦 Your Order History</h2>
+      <div id="orderList"></div>
+      <button id="downloadPDF">Download as PDF</button>
+    </div>
+  </div>
+
+  <script src="profile.js"></script>
+</body>
+</html>

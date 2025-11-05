@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Role Login | TiffinBox</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .login-container{display:flex;justify-content:center;align-items:center;height:100vh;background:linear-gradient(to right,#ffa54c,#2ecc71)}
+    .login-card{background:rgba(255,255,255,.95);padding:30px;border-radius:15px;box-shadow:0 0 15px rgba(0,0,0,.1);width:320px;text-align:center}
+    .login-card h1{color:#ff8800;margin-bottom:10px}
+    .login-card select,.login-card input{width:100%;padding:10px;margin:10px 0;border-radius:10px;border:1px solid #ccc;outline:none}
+    .login-card button{background:#ff8800;color:#fff;border:none;width:100%;padding:10px;border-radius:10px;cursor:pointer;transition:.3s}
+    .login-card button:hover{background:#e67300}
+    #errorMsg{margin-top:10px;font-size:14px}
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <h1>🔐 TiffinBox Login</h1>
+      <select id="role">
+        <option value="">Select Role</option>
+        <option value="Admin">Admin</option>
+        <option value="Kitchen">Kitchen</option>
+        <option value="Manager">Manager</option>
+      </select>
+      <input type="text" id="username" placeholder="Username"/>
+      <input type="password" id="password" placeholder="Password"/>
+      <button id="loginBtn">Login</button>
+      <p id="errorMsg"></p>
+    </div>
+  </div>
+  <script src="login.js"></script>
+</body>
+</html>

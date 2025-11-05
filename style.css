@@ -1,0 +1,116 @@
+/* 🌈 THEME */
+:root {
+  --primary: #ff8800;
+  --primary-dark: #e67300;
+  --accent: #2ecc71;
+  --danger: #ff4d4d;
+  --bg-light: #fffaf5;
+  --text-dark: #333;
+  --shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #fff8ee, #f9fff4);
+  color: var(--text-dark);
+  padding: 20px;
+}
+
+/* 🍳 KITCHEN PAGE */
+.kitchen-container {
+  max-width: 1000px;
+  margin: 30px auto;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.kitchen-container h1 {
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.kitchen-subtitle {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.kitchen-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.kitchen-actions button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.kitchen-actions button:hover {
+  background: var(--primary-dark);
+  transform: scale(1.05);
+}
+
+.kitchen-orders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 15px;
+}
+
+.kitchen-card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  text-align: left;
+  transition: 0.3s;
+}
+
+.kitchen-card h3 {
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+
+.kitchen-card button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.kitchen-card button:hover {
+  background: #27ae60;
+  transform: scale(1.05);
+}
+
+.kitchen-card button:disabled {
+  background: gray;
+  cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .kitchen-actions {
+    flex-direction: column;
+  }
+}

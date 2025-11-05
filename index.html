@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TiffinBox App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="home-container">
+    <h1>Welcome to <span style="color: orange;">TiffinBox</span></h1>
+    <p>Healthy • Homemade • Hassle-Free</p>
+    <h2>Choose Your Meal Type</h2>
+
+    <div class="button-container">
+      <button id="vegBtn" class="veg-btn">🥗 Veg Meal</button>
+      <button id="nonVegBtn" class="nonveg-btn">🍗 Non-Veg Meal</button>
+    </div>
+  </div>
+
+  <!-- Hidden menu section -->
+  <div id="menuSection" style="display: none; margin-top: 30px; text-align: center;">
+    <h3>🍱 Customize Your Order</h3>
+    <p>Select your items:</p>
+    <label><input type="checkbox" value="Roti"> Roti</label>
+    <label><input type="checkbox" value="Rice"> Rice</label>
+    <label><input type="checkbox" value="Dal"> Dal</label>
+    <label><input type="checkbox" value="Sabji"> Sabji</label>
+    <label><input type="checkbox" value="Sweet"> Sweet</label>
+    <br><br>
+    <button id="confirmOrderBtn" class="confirm-btn">✅ Confirm Order</button>
+  </div>
+
+  <footer style="margin-top: 50px; text-align: center;">
+    <p>© 2025 TiffinBox | From 0 to Pro</p>
+  </footer>
+
+  <!-- Main Script -->
+  <script type="module" src="script.js"></script>
+
+  <!-- Backup Inline Script (if external JS fails to load) -->
+  <script>
+    document.getElementById("vegBtn").addEventListener("click", () => {
+      const section = document.getElementById("menuSection");
+      section.style.display = "block";
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    });
+
+    document.getElementById("nonVegBtn").addEventListener("click", () => {
+      const section = document.getElementById("menuSection");
+      section.style.display = "block";
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    });
+
+    document.getElementById("confirmOrderBtn").addEventListener("click", () => {
+      alert("✅ Order Confirmed! (Data saving to Firebase...)");
+      // Redirect to next page if needed
+      // window.location.href = "orders.html";
+    });
+  </script>
+</body>
+</html>

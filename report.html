@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiffin Report | TiffinBox App</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f9fafb;
+      padding: 20px;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+    .report-container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    canvas {
+      margin: 20px 0;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      display: block;
+      margin: 10px auto;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>📊 Tiffin Report Summary</h1>
+
+  <div class="report-container">
+    <canvas id="ordersChart"></canvas>
+    <canvas id="salesChart"></canvas>
+
+    <button id="downloadReport">Download PDF Report</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <script>
+    // 🥗 Chart 1: Daily Orders
+    const ctx1 = document.getElementById("ordersChart");
+    new Chart(ctx1, {
+      type: "bar",
+      data: {
+        labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        datasets: [{
+          label: "Total Orders",
+          data: [12, 19, 7, 15, 10, 20, 14],
+          borderWidth: 1,
+          backgroundColor: "#4e73df"
+        }]
+      },
+      options: { responsive: true }
+    });
+
+    // 💰 Chart 2: Sales
+    const ctx2 = document.getElementById("salesChart");
+    new Chart(ctx2, {
+      type: "line",
+      data: {
+        labels: ["Week 1", "Week 2", "Week 3", "Week 4"],
+        datasets: [{
+          label: "Revenue (₹)",
+          data: [1500, 2300, 1800, 2700],
+          fill: true,
+          borderColor: "#1cc88a",
+          backgroundColor: "rgba(28, 200, 138, 0.2)"
+        }]
+      },
+      options: { responsive: true }
+    });
+
+    // 🧾 PDF Export
+    document.getElementById("downloadReport").addEventListener("click", async () => {
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF("p", "mm", "a4");
+      const content = document.querySelector(".report-container");
+
+      await html2canvas(content, { scale: 2 }).then(canvas => {
+        const imgData = canvas.toDataURL("image/png");
+        const imgWidth = 190;
+        const pageHeight = 295;
+        const imgHeight = (canvas.height * imgWidth) / canvas.width;
+        let heightLeft = imgHeight;
+        let position = 10;
+
+        pdf.addImage(imgData, "PNG", 10, position, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
+
+        while (heightLeft >= 0) {
+          position = heightLeft - imgHeight;
+          pdf.addPage();
+          pdf.addImage(imgData, "PNG", 10, position, imgWidth, imgHeight);
+          heightLeft -= pageHeight;
+        }
+
+        pdf.save("Tiffin_Report.pdf");
+      });
+    });
+  </script>
+</body>
+</html>
